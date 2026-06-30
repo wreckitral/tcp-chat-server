@@ -29,7 +29,7 @@ func (s *server) newClient(conn net.Conn) {
 		commands: s.commands,
 	}
 
-	c.message(fmt.Sprintln("welcome to faliuxChat, type \"/help\""))
+	c.message("welcome to faliuxChat, type \"help\"")
 	c.readInput()
 }
 
@@ -43,12 +43,14 @@ func (s *server) run() {
 		case cmdGroups:
 			s.listGroups(cmd.client, cmd.args)
 		}
+
+		cmd.client.conn.Write([]byte("> "))
 	}
 }
 
 func (s *server) setName(c *client, args []string) {
 	if len(args) < 2 {
-		c.err(errors.New("please specify a name e.g \"/name udin\""))
+		c.err(errors.New("please specify a name e.g \"name udin\""))
 		return
 	}
 
@@ -69,7 +71,7 @@ func (s *server) setName(c *client, args []string) {
 
 func (s *server) joinGroup(c *client, args []string) {
 	if len(args) < 2 {
-		c.err(errors.New("please specify a group e.g \"/group faliux\""))
+		c.err(errors.New("please specify a group e.g \"join faliux\""))
 		return
 	}
 
@@ -93,7 +95,7 @@ func (s *server) joinGroup(c *client, args []string) {
 
 func (s *server) listGroups(c *client, args []string) {
 	if len(s.groups) < 1 {
-		c.message("there are no group yet. use \"/join <group name>\" to create a group")
+		c.message("there are no group yet. use \"join <group name>\" to create a group")
 		return
 	}
 

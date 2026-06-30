@@ -18,12 +18,14 @@ func (c *client) err(err error) {
 }
 
 func (c *client) message(msg string) {
-	c.conn.Write([]byte("> " + msg + "\n"))
+	c.conn.Write([]byte(msg + "\n"))
 }
 
 func (c *client) readInput() {
+	r := bufio.NewReader(c.conn)
+	c.conn.Write([]byte("> "))
 	for {
-		msg, err := bufio.NewReader(c.conn).ReadString('\n')
+		msg, err := r.ReadString('\n')
 		if err != nil {
 			return
 		}
@@ -33,54 +35,56 @@ func (c *client) readInput() {
 		cmd := strings.TrimSpace(args[0])
 
 		switch cmd {
-		case "/name":
+		case "name":
 			c.commands <- command{
 				id: cmdName,
 				client: c,
 				args: args,
 			}
-		case "/join":
+		case "join":
 			c.commands <- command{
 				id: cmdJoin,
 				client: c,
 				args: args,
 			}
-		case "/groups":
+		case "groups":
 			c.commands <- command{
 				id: cmdGroups,
 				client: c,
 				args: args,
 			}
-		case "/msg":
+		case "msg":
 			c.commands <- command{
 				id: cmdMsg,
 				client: c,
 				args: args,
 			}
-		case "/users":
+		case "users":
 			c.commands <- command{
 				id: cmdUsers,
 				client: c,
 				args: args,
 			}
-		case "/leave":
+		case "leave":
 			c.commands <- command{
 				id: cmdLeave,
 				client: c,
 				args: args,
 			}
-		case "/quit":
+		case "quit":
 			c.commands <- command{
-				id: cmdMsg,
+				id: cmdQuit,
 				client: c,
 				args: args,
 			}
-		case "/help":
+		case "help":
 			c.commands <- command{
 				id: cmdHelp,
 				client: c,
 				args: args,
 			}
+		default:
+			c.conn.Write([]byte("unknown command, type \"help\"\n> "))
 		}
 	}
 }
