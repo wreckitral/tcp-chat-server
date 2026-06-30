@@ -59,12 +59,6 @@ func (c *client) readInput() {
 				client: c,
 				args: args,
 			}
-		case "users":
-			c.commands <- command{
-				id: cmdUsers,
-				client: c,
-				args: args,
-			}
 		case "leave":
 			c.commands <- command{
 				id: cmdLeave,

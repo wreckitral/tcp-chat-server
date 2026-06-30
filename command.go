@@ -7,7 +7,6 @@ const (
 	cmdJoin
 	cmdGroups
 	cmdMsg
-	cmdUsers
 	cmdLeave
 	cmdQuit
 	cmdHelp
